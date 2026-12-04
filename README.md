@@ -5,6 +5,7 @@ colorFrom: blue
 colorTo: green
 sdk: docker
 app_port: 7860
+short_description: Deterministic AI coding agent evaluation sandbox
 ---
 
 # PatchProof Sandbox
@@ -15,6 +16,8 @@ app_port: 7860
 ![Status](https://img.shields.io/badge/status-prototype-orange)
 
 **A lightweight, deterministic evaluation sandbox for AI coding agents.**
+
+[Hosted Hugging Face Space](https://huggingface.co/spaces/abhinavmusrif/software-lifecycle-env) · [Evaluation evidence](BENCHMARK_REPORT.md) · [Roadmap](ROADMAP.md)
 
 PatchProof Sandbox models software-engineering workflows as interactive, in-memory repository tasks. Agents inspect context, apply patches, run validation and submit solutions through a typed, tool-style action space. Deterministic validators return reproducible rewards based on correctness, regression checks, and workflow quality.
 
