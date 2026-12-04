@@ -1,6 +1,6 @@
 # Benchmark Report
 
-This document provides reproducible evidence that **SoftwareLifecycleEnv** is more than validator-compliant. It summarizes the benchmark design, hidden deterministic regression checks, workflow-aware reward model, anti-gaming controls, and the local verification output from [`scripts/check_benchmark_quality.py`](scripts/check_benchmark_quality.py).
+This document provides reproducible evidence that **PatchProof Sandbox** (implemented as `SoftwareLifecycleEnv`) is more than validator-compliant. It summarizes the benchmark design, hidden deterministic regression checks, workflow-aware reward model, anti-gaming controls, and the local verification output from [`scripts/check_benchmark_quality.py`](scripts/check_benchmark_quality.py).
 
 ## Evidence Summary
 

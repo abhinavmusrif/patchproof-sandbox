@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for taking a look at Software Lifecycle Env.
+Thanks for taking a look at PatchProof Sandbox.
 
 This project is a deterministic benchmark environment for evaluating AI agents on software engineering workflows: testing, debugging, and maintenance.
 

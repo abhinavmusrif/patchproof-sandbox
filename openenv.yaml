@@ -1,7 +1,8 @@
 name: SoftwareLifecycleEnv
 description: >
-  A deterministic benchmark environment simulating real-world software
-  engineering tasks — testing, debugging, and maintenance/refactoring.
+  PatchProof Sandbox is a lightweight, deterministic evaluation environment
+  for AI coding agents, with hidden regression checks, workflow-aware rewards,
+  and detection of shortcut patches across three software-engineering tasks.
 version: "1.0.0"
 author: Musrif Abhinav
 license: MIT

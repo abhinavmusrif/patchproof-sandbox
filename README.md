@@ -1,22 +1,26 @@
 ---
-title: Software Lifecycle Env
-emoji: 🚀
+title: PatchProof Sandbox
+emoji: 🛡️
 colorFrom: blue
 colorTo: green
 sdk: docker
 app_port: 7860
 ---
 
-# Software Lifecycle Env
+# PatchProof Sandbox
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-server-009688)
 ![Status](https://img.shields.io/badge/status-prototype-orange)
 
-Deterministic benchmark environment for evaluating AI agents on realistic software engineering workflows: testing, debugging, and safe maintenance.
+**A lightweight, deterministic evaluation sandbox for AI coding agents.**
 
-The environment is intentionally small enough to run locally, but each task is designed like real engineering work: agents must inspect tests, logs, configs, notes, contracts, and source files before applying a fix.
+PatchProof Sandbox models software-engineering workflows as interactive, in-memory repository tasks. Agents inspect context, apply patches, run validation and submit solutions through a typed, tool-style action space. Deterministic validators return reproducible rewards based on correctness, regression checks, and workflow quality.
+
+Passing visible tests is not enough: hidden regression checks and integrity checks penalize shortcut patches that hardcode answers or overfit to visible examples.
+
+**Scope:** an open-source prototype with three tasks spanning testing diagnosis, root-cause debugging and safe maintenance. It is designed for local agent evaluation, hosted API experiments and reinforcement-learning-style interactions—not arbitrary code execution or a large-scale model leaderboard.
 
 ## What It Evaluates
 
@@ -26,9 +30,9 @@ The environment is intentionally small enough to run locally, but each task is d
 | `task_medium_debugging` | Root-cause debugging | Fix an API amount-formatting bug across endpoint, presenter, helper, and config layers |
 | `task_hard_maintenance` | Safe maintenance | Refactor duplicated display-name cleanup into shared logic without breaking API/export contracts |
 
-## Why It Exists
+## Why PatchProof?
 
-Many coding benchmarks reward agents for patching a visible example. Real software work is messier:
+A patch can satisfy visible examples without addressing the underlying problem. Real software work is messier:
 
 - the first failing test is often only a symptom
 - logs and configuration matter
@@ -36,17 +40,17 @@ Many coding benchmarks reward agents for patching a visible example. Real softwa
 - maintenance work should improve structure without breaking consumers
 - agents should run validation before final submission
 
-This benchmark tests those habits directly.
+PatchProof evaluates these habits directly, rewarding correct behavior and penalizing detectable reward-hacking shortcuts.
 
 ## Core Features
 
-- Typed observation and action models with Pydantic
-- Deterministic task state and reward scoring
-- Hidden regression checks with public failure counts
-- Anti-gaming checks for constant-return and visible-case-only patches
-- Workflow-aware rewards for inspecting the right context before patching
-- FastAPI server wrapper for hosted evaluation
-- Local quality script with reference solve paths and scripted cheat attempts
+- **Typed agent interfaces:** Pydantic observation, action and reward models.
+- **Deterministic evaluation:** reproducible task state and reward scoring for the same action sequence.
+- **Hidden regression checks:** the agent-facing API exposes failure counts rather than hidden case details.
+- **Reward-hacking detection:** integrity checks and score caps penalize supported constant-return and visible-case-only shortcuts.
+- **Workflow-aware rewards:** credit for inspecting relevant context before patching and validating before submission.
+- **OpenEnv-compatible API:** FastAPI wrapper, Docker packaging and Hugging Face Spaces configuration.
+- **Reproducible evaluation evidence:** a quality-check script with reference solve paths and scripted shortcut attempts.
 
 ## Action Space
 
@@ -57,17 +61,28 @@ This benchmark tests those habits directly.
 | `run_tests` | Run deterministic visible/hidden validation |
 | `submit` | End the episode and receive final score |
 
-## Architecture
+## Agent–Environment Loop
 
 ```mermaid
 flowchart TD
-    A["Task definition"] --> B["SoftwareLifecycleEnv"]
+    A["Task definition"] --> B["PatchProof Sandbox"]
     B --> C["Observation"]
     C --> D["Agent action"]
     D --> E["Validator"]
     E --> F["Reward + public feedback"]
     F --> B
 ```
+
+The environment supports `reset`, `step` and `state` operations through its OpenEnv-compatible HTTP interface:
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/` | Service information |
+| POST | `/reset` | Initialize a task episode |
+| POST | `/step` | Apply an agent action and return feedback |
+| GET | `/state` | Inspect current environment state |
+
+The Python implementation remains `SoftwareLifecycleEnv`. The sandbox simulates repository interactions and uses deterministic validation; it is not an isolated shell for executing arbitrary agent-generated code.
 
 ## Project Structure
 
@@ -90,7 +105,7 @@ inference.py        # optional LLM runner using HF/OpenAI-compatible endpoint
 ## Quickstart
 
 ```bash
-git clone https://github.com/Build4mBottom/software-lifecycle-env.git
+git clone https://github.com/abhinavmusrif/software-lifecycle-env.git
 cd software-lifecycle-env
 python -m venv .venv
 source .venv/bin/activate
@@ -137,7 +152,7 @@ python inference.py
 
 No token is stored in this repository.
 
-## Verification Evidence
+## Evaluation Results
 
 The quality script checks:
 
@@ -155,16 +170,19 @@ Summary from `BENCHMARK_REPORT.md`:
 | `task_medium_debugging` | `0.30` | `0.32` | `0.99` |
 | `task_hard_maintenance` | `0.44` | `0.41` | `0.99` |
 
-See [`BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md) for detailed task evidence.
+These are recorded results for scripted reference solutions and shortcut attempts, not measurements of independent LLM performance. The initial column is the initial validator overall score, while the two other columns are final episode scores.
 
-## What This Demonstrates
+The results demonstrate separation between the tested shortcut patches and reference solutions across the three prototype tasks. They do not establish resistance to all possible reward-hacking strategies. Hidden cases are withheld by the agent-facing API, but the benchmark implementation and report are public.
 
-- Python backend/package structure
-- FastAPI service wrapping
-- Agent evaluation design
-- Deterministic validation and scoring
-- Test/debug/refactor workflow modeling
-- Safety-aware benchmark design against overfitting and shortcut patches
+See [`BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md) for detailed evidence and reproduction instructions.
+
+## What This Project Demonstrates
+
+- Applied AI agent evaluation and interactive environment design
+- Tool-style action modeling and deterministic, verifiable rewards
+- Regression-aware grading and tested reward-hacking countermeasures
+- Software-engineering workflow modeling across diagnosis, debugging and maintenance
+- Python, Pydantic, FastAPI, Docker and Hugging Face Spaces integration
 
 ## Contributing
 
@@ -174,7 +192,7 @@ Start with [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`ROADMAP.md`](ROADMAP.md).
 
 ## Status
 
-Prototype benchmark environment. Built as public proof of applied AI evaluation, Python architecture, and software-engineering workflow design.
+Research and engineering demo: three deterministic tasks, with no claim of broad model coverage. See [`ROADMAP.md`](ROADMAP.md) for planned improvements.
 
 ## License
 
