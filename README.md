@@ -105,8 +105,8 @@ inference.py        # optional LLM runner using HF/OpenAI-compatible endpoint
 ## Quickstart
 
 ```bash
-git clone https://github.com/abhinavmusrif/software-lifecycle-env.git
-cd software-lifecycle-env
+git clone https://github.com/abhinavmusrif/patchproof-sandbox.git
+cd patchproof-sandbox
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
